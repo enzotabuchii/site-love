@@ -4,118 +4,224 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para Você</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; }
+
         body {
+            margin: 0;
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            background-color: #fce4ec; /* Um tom de rosa bem clarinho */
-            margin: 0;
             overflow: hidden;
-            font-family: 'Arial', sans-serif;
+            background: radial-gradient(ellipse at 50% 35%, #fff0f5 0%, #fbd3e3 45%, #f4a6c3 100%);
+            font-family: 'Cormorant Garamond', Georgia, serif;
         }
 
-        .flower-container {
+        /* Pétalas caindo ao fundo */
+        .falling {
+            position: fixed;
+            top: -40px;
+            width: 14px;
+            height: 18px;
+            background: linear-gradient(135deg, #ffb6cf, #ff7aa8);
+            border-radius: 80% 0 80% 0;
+            opacity: 0.7;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            50%  { transform: translate(40px, 55vh) rotate(180deg); }
+            100% { transform: translate(-20px, 110vh) rotate(360deg); }
+        }
+
+        .scene {
             position: relative;
-            width: 300px;
-            height: 300px;
-            animation: fadeIn 3s ease-in-out;
+            width: 280px;
+            height: 420px;
+            margin-top: -40px;
+            animation: fadeIn 2s ease-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Caule e folhas */
+        .stem {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 8px;
+            height: 0;
+            margin-left: -4px;
+            background: linear-gradient(#5aa469, #3d7a4b);
+            border-radius: 4px;
+            animation: grow 1.6s ease-out forwards;
+        }
+
+        @keyframes grow { to { height: 260px; } }
+
+        .leaf {
+            position: absolute;
+            width: 60px;
+            height: 28px;
+            background: linear-gradient(135deg, #7bc68a, #3d7a4b);
+            border-radius: 0 100% 0 100%;
+            transform: scale(0);
+            animation: leafIn 0.8s ease-out forwards;
+        }
+        .leaf-l { left: 82px;  bottom: 90px;  transform-origin: right center; animation-delay: 1.2s; --r: -20deg; border-radius: 100% 0 100% 0; }
+        .leaf-r { left: 144px; bottom: 140px; transform-origin: left center;  animation-delay: 1.4s; --r: 20deg; }
+
+        @keyframes leafIn { to { transform: scale(1) rotate(var(--r)); } }
+
+        /* Flor */
+        .flower {
+            position: absolute;
+            left: 50%;
+            top: 165px;
+            width: 0;
+            height: 0;
+            filter: drop-shadow(0 8px 18px rgba(194, 24, 91, 0.25));
         }
 
         .petal {
             position: absolute;
-            bottom: 150px;
-            left: 100px;
-            width: 100px;
-            height: 150px;
-            background-color: #ff80ab; /* Cor da pétala */
-            border-radius: 50px 50px 0 0;
-            transform-origin: bottom center;
-            transition: transform 2s ease-in-out;
+            left: -32px;
+            bottom: 0;
+            width: 64px;
+            height: 100px;
+            background: radial-gradient(ellipse at 50% 90%, #ff4f8b 0%, #ff86ad 45%, #ffd1e0 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            transform-origin: 50% 100%;
+            transform: rotate(var(--a)) scale(0);
+            animation: bloom 1.4s cubic-bezier(.34,1.56,.64,1) forwards;
         }
 
-        /* Posicionando cada pétala */
-        .petal-1 { transform: rotate(0deg) scale(0); animation: bloom 4s 1s forwards; }
-        .petal-2 { transform: rotate(60deg) scale(0); animation: bloom 4s 1.2s forwards; }
-        .petal-3 { transform: rotate(120deg) scale(0); animation: bloom 4s 1.4s forwards; }
-        .petal-4 { transform: rotate(180deg) scale(0); animation: bloom 4s 1.6s forwards; }
-        .petal-5 { transform: rotate(240deg) scale(0); animation: bloom 4s 1.8s forwards; }
-        .petal-6 { transform: rotate(300deg) scale(0); animation: bloom 4s 2s forwards; }
-
-        /* Animação do desabrochar */
-        @keyframes bloom {
-            0% {
-                transform: rotate(var(--start-rotate)) scale(0);
-            }
-            100% {
-                transform: rotate(var(--end-rotate)) scale(1);
-            }
+        .petal.inner {
+            left: -22px;
+            width: 44px;
+            height: 66px;
+            background: radial-gradient(ellipse at 50% 90%, #e91e63 0%, #ff6f9c 60%, #ffc1d6 100%);
         }
 
-        /* Definindo variáveis para a animação */
-        .petal-1 { --start-rotate: 0deg; --end-rotate: -20deg; }
-        .petal-2 { --start-rotate: 60deg; --end-rotate: 40deg; }
-        .petal-3 { --start-rotate: 120deg; --end-rotate: 100deg; }
-        .petal-4 { --start-rotate: 180deg; --end-rotate: 160deg; }
-        .petal-5 { --start-rotate: 240deg; --end-rotate: 220deg; }
-        .petal-6 { --start-rotate: 300deg; --end-rotate: 280deg; }
-
+        @keyframes bloom { to { transform: rotate(var(--a)) scale(1); } }
 
         .center {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 60px;
-            height: 60px;
-            background-color: #fff176; /* Cor do miolo da flor */
+            width: 46px;
+            height: 46px;
+            left: -23px;
+            top: -23px;
             border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            animation: center-grow 2s 3s forwards;
+            background: radial-gradient(circle at 35% 35%, #fff59d, #fbc02d 70%, #f9a825);
+            box-shadow: inset 0 -3px 6px rgba(0,0,0,0.15);
+            transform: scale(0);
+            animation: pop 0.8s 3.4s cubic-bezier(.34,1.56,.64,1) forwards;
         }
 
-        @keyframes center-grow {
-            from { transform: translate(-50%, -50%) scale(0); }
-            to { transform: translate(-50%, -50%) scale(1); }
+        @keyframes pop { to { transform: scale(1); } }
+
+        .flower.done { animation: sway 5s ease-in-out infinite; }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50%      { transform: rotate(3deg); }
         }
 
+        /* Mensagem */
         .message {
-            position: absolute;
-            bottom: 20px;
-            color: #c2185b; /* Cor do texto */
-            font-size: 24px;
-            opacity: 0;
-            animation: fadeInMessage 3s 4.5s forwards;
+            margin-top: 28px;
             text-align: center;
-            width: 100%;
+            color: #ad1457;
+            opacity: 0;
+            transform: translateY(12px);
+            animation: rise 2s 4.2s ease-out forwards;
+            padding: 0 20px;
         }
 
-        @keyframes fadeInMessage {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        .message h1 {
+            margin: 0;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            font-size: clamp(30px, 6vw, 46px);
+            text-shadow: 0 2px 10px rgba(255,255,255,0.7);
         }
 
+        .message .heart {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 26px;
+            animation: beat 1.2s 6s ease-in-out infinite;
+        }
+
+        @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            15%      { transform: scale(1.25); }
+            30%      { transform: scale(1); }
+            45%      { transform: scale(1.15); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+            .falling { display: none; }
+        }
     </style>
 </head>
 <body>
 
-    <div class="flower-container">
-        <div class="petal petal-1"></div>
-        <div class="petal petal-2"></div>
-        <div class="petal petal-3"></div>
-        <div class="petal petal-4"></div>
-        <div class="petal petal-5"></div>
-        <div class="petal petal-6"></div>
-        <div class="center"></div>
+    <div class="scene">
+        <div class="stem"></div>
+        <div class="leaf leaf-l"></div>
+        <div class="leaf leaf-r"></div>
+        <div class="flower" id="flower"><div class="center"></div></div>
     </div>
+
     <div class="message">
-        <p>Para a flor mais linda do meu jardim.</p>
+        <h1>Para a flor mais linda do meu jardim.</h1>
+        <span class="heart">❤</span>
     </div>
+
+    <script>
+        const flower = document.getElementById('flower');
+        const center = flower.querySelector('.center');
+
+        // Camada externa (8 pétalas) e interna (8 pétalas, defasadas)
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.style.setProperty('--a', (i * 45) + 'deg');
+            p.style.animationDelay = (1.6 + i * 0.12) + 's';
+            flower.insertBefore(p, center);
+        }
+        for (let i = 0; i < 8; i++) {
+            const p = document.createElement('div');
+            p.className = 'petal inner';
+            p.style.setProperty('--a', (22.5 + i * 45) + 'deg');
+            p.style.animationDelay = (2.5 + i * 0.1) + 's';
+            flower.insertBefore(p, center);
+        }
+
+        setTimeout(() => flower.classList.add('done'), 4500);
+
+        // Pétalas caindo
+        for (let i = 0; i < 18; i++) {
+            const f = document.createElement('div');
+            f.className = 'falling';
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.animationDuration = (8 + Math.random() * 8) + 's';
+            f.style.animationDelay = (Math.random() * 10) + 's';
+            const s = 0.6 + Math.random() * 0.8;
+            f.style.width = 14 * s + 'px';
+            f.style.height = 18 * s + 'px';
+            document.body.appendChild(f);
+        }
+    </script>
 
 </body>
 </html>
